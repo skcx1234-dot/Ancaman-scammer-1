@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>E-Portfolio · Isu 4: Ancaman Siber</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#06090F;
+  --bg2:#0D1320;
+  --bg3:#111827;
+  --cyan:#00D4FF;
+  --cyan2:#00A8CC;
+  --red:#FF3B3B;
+  --gold:#FFB800;
+  --green:#00FF88;
+  --white:#F0F6FF;
+  --muted:#6B7FA3;
+  --border:rgba(0,212,255,0.15);
+  --card:rgba(255,255,255,0.03);
+  --nav:260px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Sora',sans-serif;background:var(--bg);color:var(--white);display:flex;min-height:100vh;overflow-x:hidden;cursor:default}
+
+/* scrollbar */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--cyan2);border-radius:3px}
+
+/* ── SIDEBAR ───────────────────────────────────── */
+#sidebar{
+  position:fixed;top:0;left:0;width:var(--nav);height:100vh;
+  background:var(--bg2);border-right:1px solid var(--border);
+  display:flex;flex-direction:column;z-index:100;overflow-y:auto;
+}
+.sb-top{padding:28px 22px 20px;border-bottom:1px solid var(--border)}
+.sb-isu{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--cyan);font-weight:600;display:block;margin-bottom:6px}
+.sb-title{font-family:'Orbitron',monospace;font-size:12px;color:var(--white);line-height:1.5;font-weight:600}
+.sb-section{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);padding:18px 22px 6px;font-weight:600}
+nav ul{list-style:none;padding:0 10px 10px}
+nav ul li{margin:2px 0}
+nav ul li a{
+  display:flex;align-items:center;gap:10px;padding:9px 13px;
+  border-radius:7px;text-decoration:none;font-size:12.5px;font-weight:400;
+  color:rgba(240,246,255,0.5);transition:all 0.2s;cursor:pointer
+}
+nav ul li a .nn{font-family:'Orbitron',monospace;font-size:9px;color:var(--cyan);font-weight:600;min-width:22px;opacity:0.7}
+nav ul li a:hover{background:rgba(0,212,255,0.07);color:var(--white)}
+nav ul li a.active{background:linear-gradient(90deg,rgba(0,212,255,0.15),rgba(0,212,255,0.05));color:var(--cyan);border-left:2px solid var(--cyan)}
+nav ul li a.active .nn{opacity:1}
+.sb-foot{margin-top:auto;padding:14px 22px;border-top:1px solid var(--border);font-size:10px;color:var(--muted);text-align:center}
+.sb-foot span{color:var(--cyan)}
+
+/* ── MAIN ─────────────────────────────────────── */
+#main{margin-left:var(--nav);flex:1;min-height:100vh}
+.page{display:none;min-height:100vh;animation:pageIn 0.35s ease}
+.page.active{display:block}
+@keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── COVER PAGE ──────────────────────────────── */
+#p-cover{
+  position:relative;overflow:hidden;min-height:100vh;
+  display:flex;flex-direction:column;justify-content:center;
+  background:var(--bg)
+}
+.grid-bg{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(0,212,255,0.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,212,255,0.04) 1px,transparent 1px);
+  background-size:40px 40px;
+}
+.grid-bg::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 70% 60% at 70% 40%,rgba(0,212,255,0.06) 0%,transparent 70%);
+}
+.scan-line{
+  position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--cyan),transparent);
+  animation:scan 4s linear infinite;opacity:0.4
+}
+@keyframes scan{0%{top:-2px}100%{top:100%}}
+
+.cover-inner{position:relative;z-index:2;padding:60px 70px}
+.cover-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,59,59,0.12);border:1px solid rgba(255,59,59,0.35);
+  border-radius:4px;padding:6px 16px;margin-bottom:32px;
+}
+.cover-badge-dot{width:7px;height:7px;border-radius:50%;background:var(--red);animation:pulse 1.5s ease infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.8)}}
+.cover-badge span{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--red);font-weight:600}
+
+.cover-isu{font-family:'Orbitron',monospace;font-size:13px;color:var(--cyan);letter-spacing:3px;text-transform:uppercase;margin-bottom:16px;font-weight:400}
+.cover-h1{font-family:'Orbitron',monospace;font-size:clamp(22px,3.5vw,40px);font-weight:900;line-height:1.2;margin-bottom:8px}
+.cover-h1 .hl{color:var(--cyan)}
+.cover-h1 .hl2{color:var(--red)}
+.cover-sub{font-size:15px;color:var(--muted);margin-bottom:48px;font-weight:300;max-width:600px;line-height:1.7}
+
+.cover-cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;max-width:780px}
+.cv-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 20px}
+.cv-card.wide{grid-column:1/-1}
+.cv-label{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--cyan);font-weight:600;display:block;margin-bottom:10px}
+.cv-val{font-size:13.5px;color:var(--white);line-height:1.6;outline:none}
+.cv-val:focus{color:var(--cyan)}
+[contenteditable]:empty::before{content:attr(data-ph);color:rgba(107,127,163,0.6);pointer-events:none}
+
+.member-tbl{width:100%;border-collapse:collapse}
+.member-tbl th{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);padding-bottom:8px;border-bottom:1px solid var(--border);text-align:left;font-weight:500}
+.member-tbl td{padding:8px 0 8px;font-size:13px;color:rgba(240,246,255,0.8);border-bottom:1px solid rgba(0,212,255,0.07);outline:none;vertical-align:top}
+.member-tbl td:nth-child(2){color:var(--cyan);font-size:11px;font-family:'Orbitron',monospace}
+.member-tbl td:focus{color:var(--white)}
+
+/* ── STANDARD PAGE ───────────────────────────── */
+.pg-head{
+  background:var(--bg2);border-bottom:1px solid var(--border);
+  padding:44px 60px 36px;position:relative;overflow:hidden
+}
+.pg-head::before{
+  content:'';position:absolute;top:-40px;right:-40px;
+  width:180px;height:180px;border-radius:50%;
+  border:1px solid rgba(0,212,255,0.08)
+}
+.pg-head::after{
+  content:'';position:absolute;top:-20px;right:-20px;
+  width:120px;height:120px;border-radius:50%;
+  border:1px solid rgba(0,212,255,0.12)
+}
+.pg-num{font-family:'Orbitron',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--cyan);display:block;margin-bottom:10px;opacity:0.7}
+.pg-head h2{font-family:'Orbitron',monospace;font-size:clamp(18px,2.5vw,28px);color:var(--white);font-weight:700;line-height:1.3;position:relative;z-index:1}
+.pg-head p{color:var(--muted);font-size:13px;margin-top:8px;max-width:580px;line-height:1.7;position:relative;z-index:1}
+
+.pg-body{padding:44px 60px;max-width:960px}
+
+/* section titles */
+.stitle{
+  font-family:'Orbitron',monospace;font-size:13px;color:var(--cyan);
+  letter-spacing:1px;margin-bottom:16px;padding-bottom:10px;
+  border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px
+}
+.stitle::before{content:'';display:inline-block;width:3px;height:16px;background:var(--cyan);border-radius:2px;flex-shrink:0}
+
+/* editable blocks */
+.eblock{
+  background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:22px 24px;margin-bottom:16px;font-size:14px;line-height:1.9;
+  color:rgba(240,246,255,0.8);outline:none;min-height:90px;transition:border-color 0.2s,background 0.2s
+}
+.eblock:focus{border-color:rgba(0,212,255,0.4);background:rgba(0,212,255,0.03)}
+.eblock[data-ph]:empty::before{content:attr(data-ph);color:rgba(107,127,163,0.5)}
+
+.hint{font-size:10px;color:var(--muted);margin-bottom:6px;display:flex;align-items:center;gap:5px}
+.hint::before{content:'✏';font-size:10px}
+
+/* sub cards */
+.scard{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:22px 24px;margin-bottom:14px}
+.scard-hd{font-size:11px;font-weight:600;color:var(--cyan);letter-spacing:1px;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.badge{padding:2px 10px;border-radius:12px;font-size:9px;font-weight:700;letter-spacing:1px}
+.badge-cyan{background:rgba(0,212,255,0.15);color:var(--cyan);border:1px solid rgba(0,212,255,0.3)}
+.badge-red{background:rgba(255,59,59,0.15);color:var(--red);border:1px solid rgba(255,59,59,0.3)}
+.badge-gold{background:rgba(255,184,0,0.15);color:var(--gold);border:1px solid rgba(255,184,0,0.3)}
+.badge-green{background:rgba(0,255,136,0.12);color:var(--green);border:1px solid rgba(0,255,136,0.25)}
+
+/* image slot */
+.img-slot{
+  background:rgba(0,212,255,0.03);border:2px dashed rgba(0,212,255,0.2);
+  border-radius:10px;padding:32px;text-align:center;color:var(--muted);
+  font-size:13px;margin-top:12px;cursor:pointer;transition:all 0.2s;
+  position:relative;overflow:hidden
+}
+.img-slot:hover{border-color:rgba(0,212,255,0.4);background:rgba(0,212,255,0.05)}
+.img-slot-icon{font-size:32px;margin-bottom:8px;display:block}
+.img-slot input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+
+/* stat boxes for 1.4c */
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}
+.stat-box{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px;text-align:center}
+.stat-num{font-family:'Orbitron',monospace;font-size:28px;font-weight:900;margin-bottom:4px}
+.stat-num.c{color:var(--cyan)}.stat-num.r{color:var(--red)}.stat-num.g{color:var(--gold)}
+.stat-lbl{font-size:11px;color:var(--muted);line-height:1.5;outline:none}
+.stat-lbl[data-ph]:empty::before{content:attr(data-ph);color:rgba(107,127,163,0.4)}
+
+/* solutions grid 1.4d */
+.sol-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+.sol-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px 22px}
+.sol-icon{font-size:26px;margin-bottom:10px}
+.sol-title{font-size:12px;font-weight:600;color:var(--cyan);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.5px;outline:none}
+.sol-title[data-ph]:empty::before{content:attr(data-ph);color:rgba(107,127,163,0.5)}
+.sol-body{font-size:13px;color:rgba(240,246,255,0.7);line-height:1.7;outline:none;min-height:50px}
+.sol-body[data-ph]:empty::before{content:attr(data-ph);color:rgba(107,127,163,0.4)}
+
+/* objektif numbered */
+.obj-list{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.obj-item{display:flex;gap:14px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px 20px;align-items:flex-start}
+.obj-num{font-family:'Orbitron',monospace;font-size:14px;font-weight:900;color:var(--cyan);min-width:28px;margin-top:2px}
+.obj-text{font-size:13.5px;color:rgba(240,246,255,0.8);line-height:1.7;outline:none;flex:1;min-height:24px}
+.obj-text[data-ph]:empty::before{content:attr(data-ph);color:rgba(107,127,163,0.4)}
+
+/* committee */
+.comm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:8px}
+.comm-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px;transition:border-color 0.2s}
+.comm-card:hover{border-color:rgba(0,212,255,0.3)}
+.comm-avatar{
+  width:46px;height:46px;border-radius:50%;
+  background:linear-gradient(135deg,rgba(0,212,255,0.3),rgba(0,168,204,0.1));
+  border:1px solid rgba(0,212,255,0.3);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Orbitron',monospace;font-size:16px;font-weight:700;color:var(--cyan);
+  margin-bottom:12px
+}
+.comm-name{font-size:13.5px;font-weight:600;color:var(--white);margin-bottom:4px;outline:none}
+.comm-name[data-ph]:empty::before{content:attr(data-ph);color:var(--muted)}
+.comm-role{font-size:10px;color:var(--gold);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;outline:none}
+.comm-role[data-ph]:empty::before{content:attr(data-ph);color:rgba(107,127,163,0.5)}
+.comm-duty{font-size:12px;color:var(--muted);line-height:1.6;outline:none;min-height:36px}
+.comm-duty[data-ph]:empty::before{content:attr(data-ph);color:rgba(107,127,163,0.3)}
+
+/* activity table */
+.act-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+.act-table thead th{background:rgba(0,212,255,0.1);color:var(--cyan);padding:11px 14px;text-align:left;font-size:10px;letter-spacing:1px;text-transform:uppercase;border:1px solid var(--border);font-weight:600}
+.act-table tbody td{padding:11px 14px;border:1px solid rgba(0,212,255,0.07);color:rgba(240,246,255,0.7);vertical-align:top;outline:none}
+.act-table tbody td:focus{background:rgba(0,212,255,0.04);color:var(--white)}
+.blank-note{
+  background:rgba(255,184,0,0.05);border:1.5px dashed rgba(255,184,0,0.35);
+  border-radius:10px;padding:18px 22px;color:rgba(255,184,0,0.8);
+  font-size:13px;display:flex;align-items:center;gap:10px;margin-bottom:20px
+}
+
+/* impact tabs */
+.itabs{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap}
+.itab{
+  padding:7px 18px;border-radius:20px;font-size:12px;font-weight:500;
+  cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--muted);transition:all 0.2s
+}
+.itab.active{background:rgba(0,212,255,0.15);border-color:rgba(0,212,255,0.4);color:var(--cyan)}
+.itab:hover:not(.active){border-color:rgba(0,212,255,0.25);color:rgba(240,246,255,0.7)}
+.ipanel{display:none}.ipanel.active{display:block}
+
+/* kesimpulan hero */
+.kes-hero{
+  background:linear-gradient(135deg,rgba(0,212,255,0.08),rgba(0,212,255,0.02));
+  border:1px solid var(--border);border-radius:14px;padding:36px;margin-bottom:20px;
+  position:relative;overflow:hidden
+}
+.kes-hero::before{
+  content:'//';position:absolute;top:-10px;right:20px;
+  font-family:'Orbitron',monospace;font-size:100px;color:rgba(0,212,255,0.04);
+  line-height:1;font-weight:900
+}
+.kes-hero p{font-size:14.5px;line-height:1.9;color:rgba(240,246,255,0.8);position:relative;z-index:1;outline:none;min-height:60px}
+.kes-hero p[data-ph]:empty::before{content:attr(data-ph);color:rgba(107,127,163,0.4)}
+
+/* penghargaan quote */
+.pg-quote{
+  border-left:3px solid var(--cyan);padding:16px 22px;
+  background:var(--card);border-radius:0 10px 10px 0;
+  margin-bottom:14px;font-size:14px;line-height:1.9;
+  color:rgba(240,246,255,0.75);outline:none;min-height:60px
+}
+.pg-quote:focus{background:rgba(0,212,255,0.04)}
+.pg-quote[data-ph]:empty::before{content:attr(data-ph);color:rgba(107,127,163,0.4)}
+
+.chip-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{
+  background:rgba(0,212,255,0.07);border:1px solid rgba(0,212,255,0.2);
+  border-radius:20px;padding:5px 14px;font-size:12px;color:var(--cyan);
+  display:flex;align-items:center;gap:6px
+}
+.chip::before{content:'✓';color:var(--green);font-weight:700}
+
+/* ── PROGRESS BAR ──────────────────────────── */
+#pgbar{position:fixed;top:0;left:var(--nav);right:0;height:2px;background:var(--cyan);z-index:200;transition:width 0.3s;width:11%}
+
+/* ── MOBILE ─────────────────────────────────── */
+#hbg{display:none;position:fixed;top:12px;left:12px;z-index:300;background:var(--bg2);border:1px solid var(--border);border-radius:8px;width:40px;height:40px;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px}
+#hbg span{display:block;width:18px;height:2px;background:var(--cyan);border-radius:1px;transition:all 0.3s}
+@media(max-width:800px){
+  :root{--nav:0px}
+  #sidebar{transform:translateX(-260px);transition:transform 0.3s;width:260px}
+  #sidebar.open{transform:translateX(0)}
+  #main{margin-left:0}
+  #hbg{display:flex}
+  .pg-head,.pg-body,.cover-inner{padding-left:22px;padding-right:22px}
+  .stat-row,.sol-grid{grid-template-columns:1fr}
+  .cover-cards{grid-template-columns:1fr}
+  .cv-card.wide{grid-column:1}
+  #pgbar{left:0}
+}
+</style>
+</head>
+<body>
+
+<div id="pgbar"></div>
+<button id="hbg" onclick="toggleMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
+
+<!-- ── SIDEBAR ─────────────────────────────── -->
+<aside id="sidebar">
+  <div class="sb-top">
+    <span class="sb-isu">E-Portfolio · Isu 4</span>
+    <div class="sb-title">Ancaman Siber<br>Masyarakat Malaysia</div>
+  </div>
+  <div class="sb-section">Kandungan</div>
+  <nav><ul>
+    <li><a href="#" onclick="go('p-cover',this,1)" class="active"><span class="nn">1.1</span>Muka Hadapan</a></li>
+    <li><a href="#" onclick="go('p-pghrgaan',this,2)"><span class="nn">1.2</span>Penghargaan</a></li>
+    <li><a href="#" onclick="go('p-pgnln',this,3)"><span class="nn">1.3</span>Pengenalan</a></li>
+    <li><a href="#" onclick="go('p-masalah',this,4)"><span class="nn">1.4</span>Penyataan Masalah</a></li>
+    <li><a href="#" onclick="go('p-obj',this,5)"><span class="nn">1.5</span>Objektif</a></li>
+    <li><a href="#" onclick="go('p-ahli',this,6)"><span class="nn">1.6</span>Ahli Jawatankuasa</a></li>
+    <li><a href="#" onclick="go('p-aktv',this,7)"><span class="nn">1.7</span>Perancangan Aktiviti</a></li>
+    <li><a href="#" onclick="go('p-impak',this,8)"><span class="nn">1.8</span>Impak Tugasan</a></li>
+    <li><a href="#" onclick="go('p-kes',this,9)"><span class="nn">1.9</span>Kesimpulan</a></li>
+  </ul></nav>
+  <div class="sb-foot">Klik teks untuk <span>mengedit</span></div>
+</aside>
+
+<!-- ── MAIN ───────────────────────────────── -->
+<main id="main">
+
+<!-- ════════════════════════════════════════
+     1.1  MUKA HADAPAN
+════════════════════════════════════════ -->
+<div id="p-cover" class="page active">
+  <div class="grid-bg"></div>
+  <div class="scan-line"></div>
+  <div class="cover-inner">
+    <div class="cover-badge"><div class="cover-badge-dot"></div><span>Tugasan Berkumpulan · Aktif</span></div>
+    <div class="cover-isu">Isu 4 · Etika &amp; Peradaban Siber</div>
+    <h1 class="cover-h1">
+      <span class="hl">Ancaman Scammers,</span><br>
+      <span class="hl2">Hackers &amp; Penipuan</span><br>
+      Dalam Talian ke Atas<br>Masyarakat Malaysia
+    </h1>
+    <p class="cover-sub">E-Portfolio ini membincangkan ancaman siber yang semakin membarah di Malaysia, kesannya terhadap etika dan peradaban masyarakat, serta langkah-langkah pencegahan yang berkesan.</p>
+
+    <div class="cover-cards">
+      <div class="cv-card">
+        <span class="cv-label">Nama Kumpulan</span>
+        <div class="cv-val" contenteditable="true" data-ph="Nama Kumpulan..."></div>
+      </div>
+      <div class="cv-card">
+        <span class="cv-label">Program / Kursus</span>
+        <div class="cv-val" contenteditable="true" data-ph="Nama Program..."></div>
+      </div>
+      <div class="cv-card">
+        <span class="cv-label">Semester / Tahun</span>
+        <div class="cv-val" contenteditable="true" data-ph="Sem / Tahun..."></div>
+      </div>
+      <div class="cv-card wide">
+        <span class="cv-label">Senarai Ahli Kumpulan</span>
+        <table class="member-tbl">
+          <thead><tr><th>Nama Penuh</th><th>Student ID</th><th>Peranan</th></tr></thead>
+          <tbody>
+            <tr><td contenteditable="true" data-ph="Nama Ahli 1">Nama Ahli 1</td><td contenteditable="true" data-ph="ID">ID000001</td><td contenteditable="true" data-ph="Ketua">Ketua</td></tr>
+            <tr><td contenteditable="true" data-ph="Nama Ahli 2">Nama Ahli 2</td><td contenteditable="true" data-ph="ID">ID000002</td><td contenteditable="true" data-ph="Setiausaha">Setiausaha</td></tr>
+            <tr><td contenteditable="true" data-ph="Nama Ahli 3">Nama Ahli 3</td><td contenteditable="true" data-ph="ID">ID000003</td><td contenteditable="true" data-ph="Ahli">Ahli</td></tr>
+            <tr><td contenteditable="true" data-ph="Nama Ahli 4">Nama Ahli 4</td><td contenteditable="true" data-ph="ID">ID000004</td><td contenteditable="true" data-ph="Ahli">Ahli</td></tr>
+            <tr><td contenteditable="true" data-ph="Nama Ahli 5">Nama Ahli 5</td><td contenteditable="true" data-ph="ID">ID000005</td><td contenteditable="true" data-ph="Ahli">Ahli</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     1.2  PENGHARGAAN
+════════════════════════════════════════ -->
+<div id="p-pghrgaan" class="page">
+  <div class="pg-head">
+    <span class="pg-num">1.2 · Penghargaan</span>
+    <h2>Penghargaan</h2>
+    <p>Setinggi-tinggi penghargaan dan ucapan terima kasih kepada semua pihak yang terlibat.</p>
+  </div>
+  <div class="pg-body">
+    <div class="stitle">Ucapan Penghargaan</div>
+    <span class="hint">Klik untuk mengedit</span>
+    <div class="pg-quote" contenteditable="true" data-ph="Tuliskan ucapan penghargaan anda di sini. Contoh: Dengan nama Allah Yang Maha Pengasih lagi Maha Penyayang. Syukur ke hadrat Ilahi kerana dengan izin-Nya, kami telah berjaya menyiapkan e-portfolio ini tentang ancaman siber di Malaysia..."></div>
+
+    <div class="stitle" style="margin-top:30px">Penghargaan Khusus Kepada</div>
+    <div class="chip-row">
+      <div class="chip" contenteditable="true">Pensyarah Pembimbing</div>
+      <div class="chip" contenteditable="true">Rakan Seperjuangan</div>
+      <div class="chip" contenteditable="true">Ibu Bapa</div>
+      <div class="chip" contenteditable="true">Keluarga</div>
+      <div class="chip" contenteditable="true">+ Tambah</div>
+    </div>
+
+    <div class="stitle" style="margin-top:30px">Penghargaan Kepada Pensyarah</div>
+    <span class="hint">Klik untuk mengedit</span>
+    <div class="pg-quote" contenteditable="true" data-ph="Terima kasih yang tidak terhingga kepada Encik/Puan ___ selaku pensyarah subjek Etika dan Peradaban atas bimbingan, tunjuk ajar serta kesabaran yang dicurahkan sepanjang penghasilan e-portfolio ini..."></div>
+
+    <div class="stitle" style="margin-top:30px">Penghargaan Kepada Rakan &amp; Keluarga</div>
+    <span class="hint">Klik untuk mengedit</span>
+    <div class="pg-quote" contenteditable="true" data-ph="Setinggi-tinggi penghargaan kepada ibu bapa kami yang sentiasa memberikan sokongan moral dan material sepanjang tempoh penghasilan tugasan ini. Juga kepada rakan-rakan sekumpulan atas kerjasama dan semangat berpasukan yang ditunjukkan..."></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     1.3  PENGENALAN
+════════════════════════════════════════ -->
+<div id="p-pgnln" class="page">
+  <div class="pg-head">
+    <span class="pg-num">1.3 · Pengenalan</span>
+    <h2>Pengenalan</h2>
+    <p>Pengenalan kepada tema ancaman siber dan penipuan dalam talian ke atas masyarakat Malaysia.</p>
+  </div>
+  <div class="pg-body">
+    <div class="stitle">Pengenalan Topik</div>
+    <span class="hint">Klik untuk mengedit</span>
+    <div class="eblock" contenteditable="true" data-ph="Dalam era Revolusi Industri 4.0, penggunaan internet dan teknologi digital telah menjadi sebahagian daripada kehidupan harian masyarakat Malaysia. Namun, di sebalik kemudahan yang ditawarkan, ancaman siber seperti aktiviti scammer, penggodam (hacker) dan penipuan dalam talian semakin berleluasa dan membimbangkan..."></div>
+
+    <div class="stitle" style="margin-top:28px">Konteks Malaysia</div>
+    <span class="hint">Klik untuk mengedit</span>
+    <div class="eblock" contenteditable="true" data-ph="Malaysia merupakan antara negara yang paling aktif menggunakan internet di Asia Tenggara. Dengan lebih 90% penduduk mengakses internet, risiko pendedahan kepada ancaman siber adalah amat tinggi. Peningkatan penggunaan platform e-dagang, perbankan dalam talian dan media sosial telah membuka lebih banyak peluang kepada penjenayah siber untuk melancarkan serangan..."></div>
+
+    <div class="stitle" style="margin-top:28px">Kepentingan Topik Ini</div>
+    <span class="hint">Klik untuk mengedit</span>
+    <div class="eblock" contenteditable="true" data-ph="Topik ancaman siber sangat relevan dibincangkan dalam konteks etika dan peradaban Malaysia kerana ia bukan sahaja melibatkan kerugian wang ringgit, malah turut menjejaskan kepercayaan, integriti dan nilai moral masyarakat. Penipuan dalam talian yang berleluasa boleh menghakis kepercayaan sesama masyarakat dan menggugat keamanan digital negara..."></div>
+
+    <div class="stitle" style="margin-top:28px">Skop Perbincangan</div>
+    <span class="hint">Klik untuk mengedit</span>
+    <div class="eblock" contenteditable="true" data-ph="E-portfolio ini membincangkan tiga bentuk ancaman siber utama: (1) Scammer dan penipuan kewangan dalam talian, (2) Aktiviti penggodam (hacker) ke atas individu dan institusi, serta (3) Penipuan e-dagang dan identiti. Perbincangan merangkumi sejarah, punca, contoh semasa dan cara-cara mengatasinya..."></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     1.4  PENYATAAN MASALAH
+════════════════════════════════════════ -->
+<div id="p-masalah" class="page">
+  <div class="pg-head">
+    <span class="pg-num">1.4 · Penyataan Masalah</span>
+    <h2>Penyataan Masalah</h2>
+    <p>Analisis mendalam tentang ancaman scammer, hacker dan penipuan dalam talian di Malaysia.</p>
+  </div>
+  <div class="pg-body">
+
+    <div class="stitle">Pernyataan Isu Utama</div>
+    <span class="hint">Klik untuk mengedit</span>
+    <div class="eblock" contenteditable="true" data-ph="Ancaman scammer, penggodam dan penipuan dalam talian telah menjadi isu kritikal yang menggugat keselamatan digital dan kesejahteraan masyarakat Malaysia. Statistik jenayah siber Malaysia menunjukkan peningkatan yang membimbangkan dari tahun ke tahun, dengan kerugian berbilion ringgit dilaporkan setiap tahun..."></div>
+
+    <!-- 1.4a -->
+    <div class="stitle" style="margin-top:32px">a) Sejarah &amp; Latar Belakang Isu</div>
+    <div class="scard">
+      <div class="scard-hd"><span class="badge badge-cyan">A</span>Sejarah &amp; Latar Belakang</div>
+      <span class="hint">Klik untuk mengedit</span>
+      <div class="eblock" contenteditable="true" style="margin-bottom:0" data-ph="Jenayah siber di Malaysia bermula secara serius pada lewat 1990-an seiring dengan perkembangan internet di negara ini. Akta Jenayah Komputer 1997 telah digubal sebagai respons awal kerajaan terhadap ancaman ini. Namun begitu, dengan ledakan telefon pintar sekitar 2010-2015, kes penipuan dalam talian melonjak secara drastik. Kemunculan platform media sosial dan e-dagang telah membuka lebih banyak ruang kepada penjenayah siber untuk beroperasi..."></div>
+    </div>
+
+    <!-- 1.4b -->
+    <div class="stitle" style="margin-top:28px">b) Kenapa &amp; Bagaimana Isu Ini Berlaku di Malaysia</div>
+    <div class="scard">
+      <div class="scard-hd"><span class="badge badge-red">B</span>Punca &amp; Mekanisme</div>
+      <span class="hint">Klik untuk mengedit</span>
+      <div class="eblock" contenteditable="true" data-ph="Terdapat beberapa faktor yang menyebabkan isu ini berleluasa di Malaysia. Pertama, tahap celik siber (cyber literacy) yang masih rendah dalam kalangan sebahagian masyarakat, terutamanya golongan warga emas yang mudah terdedah kepada penipuan. Kedua, penggunaan media sosial yang meluas tanpa kawalan menjadi medium utama scammer beroperasi. Ketiga, kelemahan dalam sistem pengesahan identiti digital membolehkan penjenayah menyamar sebagai entiti yang dipercayai..."></div>
+      <span class="hint">Klik untuk mengedit</span>
+      <div class="eblock" contenteditable="true" style="margin-bottom:0" data-ph="Selain itu, faktor ekonomi turut memainkan peranan — ramai yang terpengaruh dengan janji pulangan pelaburan yang tidak realistik. Tekanan kewangan pasca-pandemik COVID-19 telah menjadikan lebih ramai orang mudah terpedaya dengan skim cepat kaya dan peluang kerja palsu dalam talian..."></div>
+    </div>
+
+    <!-- 1.4c -->
+    <div class="stitle" style="margin-top:28px">c) Contoh-contoh Semasa &amp; Statistik</div>
+    <div class="scard">
+      <div class="scard-hd"><span class="badge badge-gold">C</span>Contoh Semasa di Malaysia</div>
+
+      <div class="stat-row">
+        <div class="stat-box">
+          <div class="stat-num c" contenteditable="true">RM1.2B</div>
+          <div class="stat-lbl" contenteditable="true" data-ph="Kerugian scam...">Kerugian scam dalam talian Malaysia (2023)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num r" contenteditable="true">50,000+</div>
+          <div class="stat-lbl" contenteditable="true" data-ph="Kes jenayah...">Kes jenayah siber dilaporkan (2022)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num g" contenteditable="true">70%</div>
+          <div class="stat-lbl" contenteditable="true" data-ph="Peratus...">Mangsa berusia 20-40 tahun</div>
+        </div>
+      </div>
+
+      <span class="hint">Klik untuk mengedit</span>
+      <div class="eblock" contenteditable="true" data-ph="Antara contoh semasa yang menggugat etika dan peradaban Malaysia ialah: (1) Kes Macau Scam — penipu menyamar sebagai pegawai polis/bank untuk menipu mangsa memindahkan wang. (2) Love scam — penipu membina hubungan palsu dalam talian sebelum meminta wang. (3) Skim pelaburan haram melalui WhatsApp dan Telegram yang menjanjikan pulangan tinggi..."></div>
+
+      <div class="img-slot">
+        <input type="file" accept="image/*" onchange="loadImg(this)"/>
+        <span class="img-slot-icon">📊</span>
+        <strong>Klik untuk muat naik infografik / statistik / gambar</strong><br>
+        <span style="font-size:12px;opacity:0.6">PNG, JPG, GIF diterima</span>
+      </div>
+      <div class="img-slot" style="margin-top:12px">
+        <input type="file" accept="image/*" onchange="loadImg(this)"/>
+        <span class="img-slot-icon">🖼</span>
+        <strong>Klik untuk muat naik gambar / carta kedua</strong>
+      </div>
+    </div>
+
+    <!-- 1.4d -->
+    <div class="stitle" style="margin-top:28px">d) Cara-cara Mengatasi Masalah</div>
+    <div class="scard">
+      <div class="scard-hd"><span class="badge badge-green">D</span>Penyelesaian Mengikut Acuan Malaysia</div>
+      <div class="sol-grid">
+        <div class="sol-card">
+          <div class="sol-icon">🛡️</div>
+          <div class="sol-title" contenteditable="true" data-ph="Tajuk penyelesaian...">Pendidikan &amp; Kesedaran Siber</div>
+          <div class="sol-body" contenteditable="true" data-ph="Huraikan cara ini...">Kempen kesedaran melalui CyberSecurity Malaysia dan JKOM untuk mendidik masyarakat mengenai modus operandi scammer dan cara mengesannya...</div>
+        </div>
+        <div class="sol-card">
+          <div class="sol-icon">⚖️</div>
+          <div class="sol-title" contenteditable="true" data-ph="Tajuk penyelesaian...">Penguatkuasaan Undang-undang</div>
+          <div class="sol-body" contenteditable="true" data-ph="Huraikan cara ini...">Pindaan Akta Jenayah Komputer dan Akta Komunikasi dan Multimedia untuk memperketatkan hukuman ke atas penjenayah siber...</div>
+        </div>
+        <div class="sol-card">
+          <div class="sol-icon">🤝</div>
+          <div class="sol-title" contenteditable="true" data-ph="Tajuk penyelesaian...">Kerjasama Institusi &amp; Bank</div>
+          <div class="sol-body" contenteditable="true" data-ph="Huraikan cara ini...">Bank Negara Malaysia dan institusi kewangan memperkenalkan sistem pengesahan dua faktor (2FA) dan had transaksi untuk melindungi pengguna...</div>
+        </div>
+        <div class="sol-card">
+          <div class="sol-icon">🕌</div>
+          <div class="sol-title" contenteditable="true" data-ph="Tajuk penyelesaian...">Nilai Agama &amp; Moral</div>
+          <div class="sol-body" contenteditable="true" data-ph="Huraikan cara ini...">Penerapan nilai Islam dan nilai murni dalam kalangan masyarakat untuk membentuk perilaku beretika dalam penggunaan teknologi digital...</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     1.5  OBJEKTIF
+════════════════════════════════════════ -->
+<div id="p-obj" class="page">
+  <div class="pg-head">
+    <span class="pg-num">1.5 · Objektif</span>
+    <h2>Objektif E-Portfolio</h2>
+    <p>Matlamat dan objektif penghasilan e-portfolio dalam menyelesaikan permasalahan yang dinyatakan.</p>
+  </div>
+  <div class="pg-body">
+    <div class="stitle">Objektif Utama</div>
+    <span class="hint">Klik untuk mengedit</span>
+    <div class="eblock" contenteditable="true" data-ph="E-portfolio ini dihasilkan bertujuan untuk mendedahkan dan membincangkan ancaman scammer, hacker dan penipuan dalam talian secara sistematik bagi meningkatkan kesedaran dan kefahaman masyarakat Malaysia tentang bahaya ancaman siber..."></div>
+
+    <div class="stitle" style="margin-top:28px">Objektif Khusus</div>
+    <div class="obj-list">
+      <div class="obj-item"><span class="obj-num">01</span><div class="obj-text" contenteditable="true" data-ph="Objektif pertama...">Mengenal pasti dan menganalisis bentuk-bentuk ancaman siber yang paling kerap berlaku di Malaysia termasuk scam, penggodaman dan penipuan identiti dalam talian.</div></div>
+      <div class="obj-item"><span class="obj-num">02</span><div class="obj-text" contenteditable="true" data-ph="Objektif kedua...">Mengkaji kesan ancaman siber terhadap sistem etika dan peradaban masyarakat Malaysia dari aspek sosial, ekonomi dan psikologi mangsa.</div></div>
+      <div class="obj-item"><span class="obj-num">03</span><div class="obj-text" contenteditable="true" data-ph="Objektif ketiga...">Mencadangkan langkah-langkah pencegahan dan penyelesaian yang berkesan dan relevan mengikut acuan budaya dan nilai masyarakat Malaysia.</div></div>
+      <div class="obj-item"><span class="obj-num">04</span><div class="obj-text" contenteditable="true" data-ph="Objektif keempat...">Meningkatkan kesedaran pelajar dan masyarakat tentang kepentingan keselamatan siber dan tanggungjawab bersama dalam memerangi jenayah siber.</div></div>
+      <div class="obj-item"><span class="obj-num">05</span><div class="obj-text" contenteditable="true" data-ph="Tambah objektif...">Tambah objektif ke-5 di sini jika perlu...</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     1.6  AHLI JAWATANKUASA
+════════════════════════════════════════ -->
+<div id="p-ahli" class="page">
+  <div class="pg-head">
+    <span class="pg-num">1.6 · Ahli Jawatankuasa</span>
+    <h2>Ahli Jawatankuasa</h2>
+    <p>Tugas dan tanggungjawab setiap ahli kumpulan mengikut jawatan yang dipegang.</p>
+  </div>
+  <div class="pg-body">
+    <div class="stitle">Struktur &amp; Peranan Ahli</div>
+    <div class="comm-grid">
+      <div class="comm-card">
+        <div class="comm-avatar">K</div>
+        <div class="comm-name" contenteditable="true" data-ph="Nama Ahli 1">Nama Ahli 1</div>
+        <div class="comm-role" contenteditable="true" data-ph="Jawatan">Ketua Kumpulan</div>
+        <div class="comm-duty" contenteditable="true" data-ph="Tugas-tugas...">Menyelaras keseluruhan tugasan kumpulan, membahagikan tugas, memastikan semua bahagian disiapkan mengikut jadual dan memimpin perbincangan kumpulan.</div>
+      </div>
+      <div class="comm-card">
+        <div class="comm-avatar">S</div>
+        <div class="comm-name" contenteditable="true" data-ph="Nama Ahli 2">Nama Ahli 2</div>
+        <div class="comm-role" contenteditable="true" data-ph="Jawatan">Setiausaha</div>
+        <div class="comm-duty" contenteditable="true" data-ph="Tugas-tugas...">Merekod minit mesyuarat, menyimpan dokumen tugasan, mengurus surat-menyurat kumpulan dan memastikan semua maklumat didokumentasikan dengan baik.</div>
+      </div>
+      <div class="comm-card">
+        <div class="comm-avatar">B</div>
+        <div class="comm-name" contenteditable="true" data-ph="Nama Ahli 3">Nama Ahli 3</div>
+        <div class="comm-role" contenteditable="true" data-ph="Jawatan">Bendahari</div>
+        <div class="comm-duty" contenteditable="true" data-ph="Tugas-tugas...">Mengurus kewangan kumpulan, mencari dan mengumpul bahan kajian serta membantu dalam penyelidikan mengenai statistik jenayah siber.</div>
+      </div>
+      <div class="comm-card">
+        <div class="comm-avatar">A</div>
+        <div class="comm-name" contenteditable="true" data-ph="Nama Ahli 4">Nama Ahli 4</div>
+        <div class="comm-role" contenteditable="true" data-ph="Jawatan">Ahli Penyelidik</div>
+        <div class="comm-duty" contenteditable="true" data-ph="Tugas-tugas...">Menjalankan penyelidikan dan pengumpulan data tentang kes-kes scam dan penipuan siber terkini di Malaysia serta menyediakan infografik.</div>
+      </div>
+      <div class="comm-card">
+        <div class="comm-avatar">A</div>
+        <div class="comm-name" contenteditable="true" data-ph="Nama Ahli 5">Nama Ahli 5</div>
+        <div class="comm-role" contenteditable="true" data-ph="Jawatan">Ahli Kreatif</div>
+        <div class="comm-duty" contenteditable="true" data-ph="Tugas-tugas...">Mereka bentuk dan membangunkan e-portfolio, menyediakan bahan visual, infografik dan memastikan persembahan keseluruhan menarik dan tersusun.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     1.7  PERANCANGAN AKTIVITI
+════════════════════════════════════════ -->
+<div id="p-aktv" class="page">
+  <div class="pg-head">
+    <span class="pg-num">1.7 · Perancangan Aktiviti</span>
+    <h2>Perancangan Aktiviti</h2>
+    <p>Perancangan aktiviti yang ingin dijalankan beserta jangka masa e-portfolio.</p>
+  </div>
+  <div class="pg-body">
+    <div class="blank-note">⏳ <span><strong>Nota:</strong> Bahagian ini ditinggalkan kosong untuk diisi oleh kumpulan. Klik mana-mana sel jadual di bawah untuk mula menaip.</span></div>
+
+    <div class="stitle">Jadual Perancangan Aktiviti</div>
+    <table class="act-table">
+      <thead>
+        <tr>
+          <th>Bil</th>
+          <th>Aktiviti</th>
+          <th>Penanggung Jawab</th>
+          <th>Jangka Masa</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td contenteditable="true">1</td><td contenteditable="true">Perbincangan awal &amp; pembahagian tugas</td><td contenteditable="true">Ketua</td><td contenteditable="true">Minggu 1</td><td contenteditable="true">—</td></tr>
+        <tr><td contenteditable="true">2</td><td contenteditable="true">Penyelidikan &amp; pengumpulan bahan</td><td contenteditable="true">Semua ahli</td><td contenteditable="true">Minggu 1-2</td><td contenteditable="true">—</td></tr>
+        <tr><td contenteditable="true">3</td><td contenteditable="true">Penulisan bahagian 1.3 – 1.5</td><td contenteditable="true">Ahli 2, 3</td><td contenteditable="true">Minggu 2-3</td><td contenteditable="true">—</td></tr>
+        <tr><td contenteditable="true">4</td><td contenteditable="true">Penghasilan infografik &amp; visual</td><td contenteditable="true">Ahli 5</td><td contenteditable="true">Minggu 3</td><td contenteditable="true">—</td></tr>
+        <tr><td contenteditable="true">5</td><td contenteditable="true">Pembangunan e-portfolio</td><td contenteditable="true">Ahli 4, 5</td><td contenteditable="true">Minggu 3-4</td><td contenteditable="true">—</td></tr>
+        <tr><td contenteditable="true">6</td><td contenteditable="true">Semakan &amp; penambahbaikan</td><td contenteditable="true">Semua ahli</td><td contenteditable="true">Minggu 4</td><td contenteditable="true">—</td></tr>
+        <tr><td contenteditable="true">7</td><td contenteditable="true">Pembentangan &amp; penyerahan akhir</td><td contenteditable="true">Ketua</td><td contenteditable="true">Minggu 5</td><td contenteditable="true">—</td></tr>
+      </tbody>
+    </table>
+
+    <div class="stitle" style="margin-top:32px">Catatan Tambahan</div>
+    <span class="hint">Klik untuk mengedit</span>
+    <div class="eblock" contenteditable="true" data-ph="Tambah catatan perancangan aktiviti di sini..."></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     1.8  IMPAK TUGASAN
+════════════════════════════════════════ -->
+<div id="p-impak" class="page">
+  <div class="pg-head">
+    <span class="pg-num">1.8 · Impak Tugasan</span>
+    <h2>Impak Tugasan</h2>
+    <p>Sejauh manakah tugasan ini memberikan pembelajaran bermakna kepada pelajar.</p>
+  </div>
+  <div class="pg-body">
+
+    <div class="itabs">
+      <div class="itab active" onclick="tab(this,'t-proj')">1.8.1 Impak Projek</div>
+      <div class="itab" onclick="tab(this,'t-kog')">1.8.2 Kognitif</div>
+      <div class="itab" onclick="tab(this,'t-psy')">1.8.3 Psikomotor</div>
+      <div class="itab" onclick="tab(this,'t-afk')">1.8.4 Afektif</div>
+    </div>
+
+    <!-- 1.8.1 -->
+    <div id="t-proj" class="ipanel active">
+      <div class="stitle">Impak Projek Secara Keseluruhan</div>
+      <span class="hint">Klik untuk mengedit</span>
+      <div class="eblock" contenteditable="true" data-ph="E-portfolio ini telah memberikan impak yang signifikan kepada pelajar dari pelbagai sudut. Melalui tugasan ini, pelajar bukan sahaja memperoleh pengetahuan akademik tentang ancaman siber, malah turut membangunkan kemahiran praktikal dan nilai-nilai murni yang penting untuk kehidupan masa hadapan..."></div>
+
+      <div class="stitle" style="margin-top:24px">Pengetahuan</div>
+      <span class="hint">Klik untuk mengedit</span>
+      <div class="eblock" contenteditable="true" data-ph="Dari aspek pengetahuan, tugasan ini telah memperluas kefahaman pelajar tentang landskap ancaman siber semasa di Malaysia. Pelajar kini lebih memahami modus operandi scammer, teknik penggodam dan pelbagai bentuk penipuan dalam talian..."></div>
+
+      <div class="stitle" style="margin-top:24px">Kemahiran</div>
+      <span class="hint">Klik untuk mengedit</span>
+      <div class="eblock" contenteditable="true" data-ph="Dari aspek kemahiran, pelajar telah mengembangkan kemahiran penyelidikan, kemahiran digital dalam menghasilkan e-portfolio, kemahiran komunikasi dalam bentuk bertulis serta kemahiran kerja berpasukan yang amat berharga..."></div>
+
+      <div class="stitle" style="margin-top:24px">Sikap &amp; Kemahiran Sosial</div>
+      <span class="hint">Klik untuk mengedit</span>
+      <div class="eblock" contenteditable="true" data-ph="Dari aspek sikap, pelajar menjadi lebih peka dan berhati-hati dalam penggunaan internet. Kemahiran sosial turut diperkukuhkan melalui proses kerjasama kumpulan, pembahagian tugas yang adil dan penyelesaian konflik secara matang..."></div>
+    </div>
+
+    <!-- 1.8.2 -->
+    <div id="t-kog" class="ipanel">
+      <div class="stitle">Kognitif — Pengetahuan Yang Dipelajari</div>
+      <span class="hint">Klik untuk mengedit</span>
+      <div class="eblock" contenteditable="true" data-ph="Melalui tugasan ini, pelajar telah mempelajari dan memahami: (1) Definisi dan jenis-jenis jenayah siber yang berlaku di Malaysia, (2) Undang-undang dan peraturan yang mengawal keselamatan siber di Malaysia termasuk Akta Jenayah Komputer 1997, (3) Statistik dan trend terkini jenayah siber di Malaysia..."></div>
+
+      <div class="scard">
+        <div class="scard-hd"><span class="badge badge-cyan">ILMU BARU</span>Pengetahuan Baharu Yang Diperoleh</div>
+        <span class="hint">Klik untuk mengedit</span>
+        <div class="eblock" contenteditable="true" style="margin-bottom:0" data-ph="Sebagai contoh, sebelum tugasan ini, sebahagian besar ahli kumpulan tidak mengetahui bahawa Malaysia menempati kedudukan yang tinggi dalam kes jenayah siber di Asia Tenggara. Melalui penyelidikan, kami mendapati bahawa... Kami juga belajar tentang kepentingan melaporkan kes scam kepada pihak berkuasa melalui portal aduan CCID..."></div>
+      </div>
+    </div>
+
+    <!-- 1.8.3 -->
+    <div id="t-psy" class="ipanel">
+      <div class="stitle">Psikomotor — Kemahiran Yang Dipelajari</div>
+      <span class="hint">Klik untuk mengedit</span>
+      <div class="eblock" contenteditable="true" data-ph="Dari domain psikomotor, pelajar telah memperkembangkan pelbagai kemahiran hands-on sepanjang penghasilan e-portfolio ini..."></div>
+
+      <div class="sol-grid">
+        <div class="sol-card">
+          <div class="sol-icon">💻</div>
+          <div class="sol-title" contenteditable="true">Kemahiran Digital</div>
+          <div class="sol-body" contenteditable="true" data-ph="Huraikan...">Kemahiran menghasilkan e-portfolio, menggunakan perisian reka bentuk, mencari maklumat secara kritikal dalam talian dan menguruskan kandungan digital...</div>
+        </div>
+        <div class="sol-card">
+          <div class="sol-icon">👥</div>
+          <div class="sol-title" contenteditable="true">Kemahiran Kepimpinan</div>
+          <div class="sol-body" contenteditable="true" data-ph="Huraikan...">Pengalaman memimpin dan mengurus pasukan kecil, membuat keputusan secara konsensus dan menyelesaikan konflik secara profesional...</div>
+        </div>
+        <div class="sol-card">
+          <div class="sol-icon">🗣️</div>
+          <div class="sol-title" contenteditable="true">Kemahiran Sosial</div>
+          <div class="sol-body" contenteditable="true" data-ph="Huraikan...">Komunikasi berkesan dalam kumpulan, menghormati pendapat ahli lain, berkolaborasi secara harmoni walaupun mempunyai pendapat berbeza...</div>
+        </div>
+        <div class="sol-card">
+          <div class="sol-icon">🔍</div>
+          <div class="sol-title" contenteditable="true">Kemahiran Penyelidikan</div>
+          <div class="sol-body" contenteditable="true" data-ph="Huraikan...">Kemahiran mencari, menilai dan mensintesis maklumat daripada pelbagai sumber yang boleh dipercayai untuk menghasilkan tugasan yang berkualiti...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1.8.4 -->
+    <div id="t-afk" class="ipanel">
+      <div class="stitle">Afektif — Perubahan Perasaan, Emosi &amp; Perlakuan</div>
+      <span class="hint">Klik untuk mengedit</span>
+      <div class="eblock" contenteditable="true" data-ph="Dari domain afektif, tugasan ini telah membawa perubahan yang bermakna dari segi sikap, emosi dan cara kami menghargai keselamatan digital. Sebelum ini, kami mungkin menganggap ancaman siber sebagai sesuatu yang jauh daripada kehidupan kami. Namun setelah menjalankan kajian yang mendalam, kami merasai kebimbangan yang nyata tentang kerentanan diri kami sendiri..."></div>
+
+      <div class="scard">
+        <div class="scard-hd"><span class="badge badge-red">REFLEKSI</span>Refleksi Peribadi Ahli Kumpulan</div>
+        <span class="hint">Klik untuk mengedit</span>
+        <div class="eblock" contenteditable="true" data-ph="Melalui tugasan ini, kami sedar betapa pentingnya menjaga privasi maklumat peribadi dalam talian. Kami menjadi lebih berhati-hati dalam berkongsi maklumat di media sosial dan lebih peka terhadap tanda-tanda penipuan dalam talian. Kami juga lebih menghargai kepentingan etika dalam penggunaan teknologi — bahawa internet bukan sekadar alat kemudahan, tetapi ruang yang memerlukan tanggungjawab moral..."></div>
+
+        <span class="hint">Klik untuk mengedit</span>
+        <div class="eblock" contenteditable="true" style="margin-bottom:0" data-ph="Dari sudut hubungan sesama ahli kumpulan, kami lebih menghargai kepentingan kerjasama dan saling mempercayai. Cabaran yang dihadapi sepanjang penghasilan e-portfolio ini telah mengajar kami untuk lebih sabar, bertolak ansur dan menghargai sumbangan setiap ahli kumpulan..."></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     1.9  KESIMPULAN
+════════════════════════════════════════ -->
+<div id="p-kes" class="page">
+  <div class="pg-head">
+    <span class="pg-num">1.9 · Kesimpulan</span>
+    <h2>Kesimpulan</h2>
+    <p>Rumusan dan penutup tentang projek e-portfolio yang telah dijalankan.</p>
+  </div>
+  <div class="pg-body">
+    <div class="stitle">Rumusan Utama</div>
+    <div class="kes-hero">
+      <p contenteditable="true" data-ph="Tuliskan rumusan utama e-portfolio ini di sini. Contoh: Kesimpulannya, ancaman scammer, hacker dan penipuan dalam talian merupakan isu serius yang memerlukan perhatian segera daripada semua pihak — kerajaan, institusi, dan individu. Melalui e-portfolio ini, kami telah menunjukkan bahawa ancaman siber bukan sahaja mengakibatkan kerugian kewangan, malah turut menghakis kepercayaan dan nilai etika masyarakat Malaysia...">Kesimpulannya, ancaman scammer, hacker dan penipuan dalam talian merupakan isu serius yang memerlukan perhatian segera daripada semua pihak. Melalui e-portfolio ini, kami telah menunjukkan bahawa ancaman siber bukan sahaja mengakibatkan kerugian kewangan, malah turut menghakis kepercayaan dan nilai etika masyarakat Malaysia.</p>
+    </div>
+
+    <div class="stitle" style="margin-top:28px">Pencapaian Objektif</div>
+    <span class="hint">Klik untuk mengedit</span>
+    <div class="eblock" contenteditable="true" data-ph="Berdasarkan perbincangan yang telah dijalankan, kesemua objektif e-portfolio ini telah berjaya dicapai. Kami telah berjaya mengenal pasti bentuk-bentuk ancaman siber utama, mengkaji kesannya dan mencadangkan penyelesaian yang relevan dengan konteks Malaysia..."></div>
+
+    <div class="stitle" style="margin-top:28px">Saranan &amp; Penutup</div>
+    <span class="hint">Klik untuk mengedit</span>
+    <div class="eblock" contenteditable="true" data-ph="Kami ingin menyarankan agar kesedaran tentang keselamatan siber diperkukuhkan di peringkat sekolah, institusi pengajian tinggi dan komuniti. Setiap individu mempunyai tanggungjawab untuk melindungi diri sendiri dan orang lain daripada ancaman siber. Dengan komitmen bersama, Malaysia boleh menjadi negara yang selamat dan beretika dalam ruang digital..."></div>
+
+    <div class="stitle" style="margin-top:28px">Pembelajaran Bermakna</div>
+    <span class="hint">Klik untuk mengedit</span>
+    <div class="eblock" contenteditable="true" data-ph="Penghasilan e-portfolio ini merupakan pengalaman pembelajaran yang amat bermakna bagi kami. Kami telah belajar bukan sahaja tentang ancaman siber, tetapi juga tentang kepentingan bekerja dalam kumpulan, berfikir secara kritis dan berkomunikasi dengan berkesan. Kami berharap e-portfolio ini dapat dijadikan rujukan yang berguna kepada pembaca dalam meningkatkan kesedaran tentang keselamatan siber..."></div>
+  </div>
+</div>
+
+</main>
+
+<script>
+const pages=['p-cover','p-pghrgaan','p-pgnln','p-masalah','p-obj','p-ahli','p-aktv','p-impak','p-kes'];
+const total=pages.length;
+
+function go(id,el,n){
+  event.preventDefault();
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+  document.getElementById('pgbar').style.width=(n/total*100)+'%';
+  document.getElementById('main').scrollTop=0;
+  if(window.innerWidth<=800) document.getElementById('sidebar').classList.remove('open');
+}
+
+function tab(el,id){
+  document.querySelectorAll('.itab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.ipanel').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById(id).classList.add('active');
+}
+
+function toggleMenu(){
+  document.getElementById('sidebar').classList.toggle('open');
+}
+
+function loadImg(input){
+  const file=input.files[0];
+  if(!file) return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    const slot=input.closest('.img-slot');
+    slot.innerHTML=`<img src="${e.target.result}" style="max-width:100%;border-radius:8px;display:block"/>`;
+  };
+  reader.readAsDataURL(file);
+}
+</script>
+</body>
+</html>
